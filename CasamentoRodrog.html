@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Guia do Casamento — MR</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+:root{
+  --bg:#f7faf8; --card:#fff; --ink:#222; --muted:#666;
+  --brand:#6c4ccf; --brand-2:#8d79db;
+  --radius:16px; --shadow:0 6px 24px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+
+/* Estrutura base */
+.app{max-width:720px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:12px}
+.header{display:flex;align-items:center;gap:10px;padding:8px 6px 6px}
+.monogram{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#ece7ff,#ffffff);border:1px solid #ece7ff;color:var(--brand);font-weight:800}
+.title{font-weight:800;letter-spacing:.01em}
+.sub{color:var(--muted);font-weight:600;font-size:13px}
+.progress{margin-left:auto;font-size:12px;color:var(--muted)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+
+/* Viewport + páginas */
+.viewport{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow);background:var(--card);flex:1}
+.pages{display:flex;transition:transform .28s ease;will-change:transform;height:100%}
+.page{min-width:100%;padding:18px;overflow:auto}
+.page h2{margin:0 0 6px 0;font-size:22px;font-weight:800}
+.lead{color:var(--muted)}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;border:0;cursor:pointer;font-weight:800;background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(108,76,207,.25)}
+.btn.secondary{background:#edf0ff;color:var(--brand);box-shadow:none;border:1px solid #dfe3ff}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.center{text-align:center}
+.hint{font-size:13px;color:var(--muted)}
+
+/* ---- Timeline ---- */
+.timeline{position:relative;margin-left:24px;display:flex;flex-direction:column;gap:20px;margin-top:8px}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;left:-12px;width:4px;background:var(--brand);border-radius:4px}
+.event{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:#fff;border:1px solid #eee9ff;box-shadow:0 4px 14px rgba(108,76,207,.05);position:relative}
+.event::before{content:"";position:absolute;left:-20px;top:20px;width:14px;height:14px;background:#fff;border:4px solid var(--brand);border-radius:50%;box-shadow:0 0 0 4px rgba(108,76,207,.15)}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--brand);color:#fff;font-size:18px;flex:0 0 40px}
+.txt{flex:1;min-width:0}
+.event .txt .tt{display:grid !important;grid-template-columns:1fr max-content;align-items:center;column-gap:12px;margin:0 0 4px 0;font-weight:800;font-size:15px;width:100%}
+.event .txt .tt .pill{background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;justify-self:end;white-space:nowrap}
+.event .txt .tt span:first-child{min-width:0}
+.small{font-size:13px;color:var(--muted);margin:0}
+
+/* ---- Foto do casal ---- */
+.photo-casal-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;gap:20px}
+.photoBox{display:grid;place-items:center;width:200px;aspect-ratio:1/1;border:2px dashed #d7cdf7;background:linear-gradient(180deg,#fff,#faf9ff);border-radius:16px;margin:12px 0;cursor:pointer}
+.photoBox .big{font-size:72px;color:var(--brand)}
+.btn-cta{width:100%;max-width:280px;padding:14px 18px;font-size:15px;border-radius:16px;font-weight:800;background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(108,76,207,.25);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn-cta:hover{opacity:.9}
+.hint{font-size:13px;color:#666}
+
+/* ---- Kit SOS ---- */
+.kit{display:grid;gap:10px;margin-top:6px}
+.copyNote{font-size:13px;color:var(--muted)}
+
+/* Navegação (dots) */
+.navdots{display:flex;justify-content:center;gap:6px;margin:10px 0}
+.dot{width:8px;height:8px;border-radius:999px;background:#dcd7ff}
+.dot.active{background:var(--brand)}
+
+/* Responsividade */
+@media(max-width:600px){
+  .title{font-size:18px}
+  .page h2{font-size:20px}
+  .event .txt .tt{font-size:14px}
+  .small{font-size:12px}
+  .btn{padding:12px 14px;font-size:14px}
+}
+
+/* KIT SOS */
+.sos-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:10px;
+  margin-top:10px;
+}
+.sos-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:92px;
+  padding:12px 10px;
+  border-radius:14px;
+  border:2px solid #d7cdf7;
+  background:#fff;
+  box-shadow: 0 2px 8px rgba(108,76,207,.06);
+  color:var(--ink);
+  text-align:center;
+  font-weight:700;
+}
+.sos-item i{
+  font-size:22px;
+  color:var(--brand);
+}
+.sos-item span{
+  line-height:1.1;
+  font-size:13px;
+}
+.sos-item.sos-wide{
+  grid-column: 1 / -1;      /* ocupa a linha toda */
+  min-height:84px;
+  flex-direction:row;
+  justify-content:flex-start;
+  gap:12px;
+  padding:14px;
+}
+.sos-item.sos-wide i{
+  font-size:20px;
+}
+.sos-note{
+  background:#faf9ff;
+  border-style:dashed;
+  color:var(--muted);
+  font-weight:600;
+}
+.sos-footer{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-top:14px;
+}
+.sos-legend{
+  font-weight:800;
+  color:var(--brand);
+  text-transform:uppercase;
+  letter-spacing:.02em;
+}
+.sos-send{
+  width:100%;
+  max-width:260px;
+  border-radius:16px;
+}
+@media (max-width: 520px){
+  .sos-item{ min-height:86px; }
+  .sos-item span{ font-size:12px; }
+}
+
+</style>
+
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="monogram">MR</div>
+    <div>
+      <div class="title">Guia do Casamento</div>
+      <div class="sub">Deslize para navegar</div>
+    </div>
+    <div class="progress" id="progress">2/6</div>
+  </div>
+
+  <div class="viewport" id="viewport">
+    <div class="pages" id="pages">
+   
+
+      
+      <!-- 3) Programação -->
+      <section class="page" aria-label="Programação">
+        <h2>Programação</h2>
+        <p class="lead">Confira os horários da celebração:</p>
+        <div class="timeline">
+          <div class="event"><div class="ico"><i class="fa-solid fa-champagne-glasses"></i></div><div class="txt"><p class="tt"><span>Chegada dos Convidados</span><span class="pill">19:00</span></p><p class="small">Recepção e boas-vindas</p></div></div>
+          <div class="event"><div class="ico"><i class="fa-solid fa-church"></i></div><div class="txt"><p class="tt"><span>Cerimônia</span><span class="pill">19:30</span></p><p class="small">Entrada, votos e celebração</p></div></div>
+          <div class="event"><div class="ico"><i class="fa-solid fa-martini-glass-citrus"></i></div><div class="txt"><p class="tt"><span>Buffet & Coquetelaria</span><span class="pill">20:00</span></p><p class="small">Ilhas e drinks assinados</p></div></div>
+          <div class="event"><div class="ico"><i class="fa-solid fa-camera-retro"></i></div><div class="txt"><p class="tt"><span>Brinde & Fotos</span><span class="pill">20:30</span></p><p class="small">Registro com familiares</p></div></div>
+          <div class="event"><div class="ico"><i class="fa-solid fa-record-vinyl"></i></div><div class="txt"><p class="tt"><span>Dança, DJ & Banda</span><span class="pill">21:00</span></p><p class="small">Abertura da pista</p></div></div>
+          <div class="event"><div class="ico"><i class="fa-solid fa-utensils"></i></div><div class="txt"><p class="tt"><span>Jantar</span><span class="pill">22:00</span></p><p class="small">Serviço principal</p></div></div>
+          <div class="event"><div class="ico"><i class="fa-solid fa-cake-candles"></i></div><div class="txt"><p class="tt"><span>Bolo & Doces</span><span class="pill">23:30</span></p><p class="small">Corte do bolo e mesa de doces</p></div></div>
+          <div class="event"><div class="ico"><i class="fa-solid fa-bus"></i></div><div class="txt"><p class="tt"><span>Saída dos Noivos</span><span class="pill">01:00</span></p><p class="small">Despedida e translado</p></div></div>
+        </div>
+      </section>
+
+      <!-- 4) Foto do casal -->
+      <section class="page" aria-label="Foto do casal">
+        <div class="card photo-casal-card">
+          <h2>Foto do casal</h2>
+          <p class="lead">Toque na foto para abrir o Kit SOS<br>ou envie suas fotos para o Drive</p>
+          <div id="tapToSOS" class="photoBox tappable">
+            <i class="fa-solid fa-heart big"></i>
+          </div>
+          <div class="actions">
+            <a id="btnDriveFoto" class="btn btn-cta" href="#" target="_blank" rel="noopener">
+              <i class="fa-solid fa-folder-open"></i> Enviar sua foto
+            </a>
+          </div>
+          <div class="hint">💜 Toque no coração ou clique no botão</div>
+        </div>
+      </section>
+
+      <!-- 5) Kit SOS -->
+    <!-- 5) Kit SOS (grade de cards) -->
+
+
+<style>
+  .sos-grid{
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(2, 1fr); /* sempre 2 colunas */
+  }
+  .sos-item{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; padding:16px 10px; min-height:110px;
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+    border-radius:16px; color:inherit; cursor:pointer; text-align:center;
+  }
+  .sos-item i{ font-size:26px; }
+  .sos-item span{ line-height:1.2; font-weight:600 }
+
+  /* Itens largos ocupam as 2 colunas */
+  .sos-item.sos-wide{ grid-column: span 2; }
+
+  /* Toast (popup confirmação) */
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+    background:#0a0f1c; color:#eaf1ff; border:1px solid rgba(255,255,255,.1);
+    padding:12px 16px; border-radius:12px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+    display:flex; align-items:center; gap:10px; opacity:0; pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease; z-index:9999;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto }
+  .toast.ok .ico{ color: #12b886 }
+  .toast.err .ico{ color:#ff6b6b }
+</style>
+
+    <section class="page" aria-label="Kit SOS">
+  <div class="card">
+    <center>
+      <h2>Kit S.O.S</h2>
+      <p class="lead">Para os noivos 💜 (versão brincadeira)</p>
+    </center>
+
+    <div class="sos-grid" id="sosGrid">
+      <!-- linha 1 -->
+      <button class="sos-item" type="button">
+        <i class="fa-solid fa-prescription-bottle-medical"></i>
+        <span>Potes de<br>Rivotril</span>
+      </button>
+
+      <button class="sos-item" type="button">
+        <i class="fa-solid fa-box-tissue"></i>
+        <span>Kit<br>Lenços</span>
+      </button>
+
+      <button class="sos-item" type="button">
+        <i class="fa-solid fa-hand-holding-heart"></i>
+        <span>Terapia de<br>Casal</span>
+      </button>
+
+      <!-- linha 2 -->
+      <button class="sos-item" type="button">
+        <i class="fa-solid fa-dog"></i>
+        <span>Cachorro</span>
+      </button>
+
+      <button class="sos-item" type="button">
+        <i class="fa-solid fa-spa"></i>
+        <span>Massagem<br>anti estresse</span>
+      </button>
+
+      <button class="sos-item" type="button">
+        <i class="fa-solid fa-handcuffs"></i>
+        <span>Kit<br>sado-masô</span>
+      </button>
+
+      <!-- linha 3 -->
+      <button class="sos-item" type="button">
+        <i class="fa-solid fa-capsules"></i>
+        <span>Viagra</span>
+      </button>
+
+      <button class="sos-item" type="button">
+        <i class="fa-solid fa-user-secret"></i>
+        <span>Personal<br>amante</span>
+      </button>
+
+      <button class="sos-item" type="button">
+        <i class="fa-solid fa-skull-crossbones"></i>
+        <span>Matador de<br>aluguel</span>
+      </button>
+
+      <!-- linha 4 - cards largos -->
+      <button class="sos-item sos-wide" type="button">
+        <i class="fa-solid fa-gift"></i>
+        <span>Combo de todos os kits</span>
+      </button>
+
+      <div class="sos-item sos-wide sos-note" aria-hidden="true">
+        <i class="fa-solid fa-shield-heart"></i>
+        <span><strong>Nosso amor é à prova de bomba.</strong><br>
+          Vamos reverter o Kit SOS para nossa lua de mel*</span>
+      </div>
+    </div>
+
+    <div class="sos-footer">
+      <div class="sos-legend">Sua presença é o melhor presente!</div>
+
+      <!-- Botão ENVIAR: copia PIX -->
+      <button class="btn sos-send" id="copyPix" type="button">
+        <i class="fa-solid fa-paper-plane"></i> ENVIAR
+      </button>
+      <div class="copyNote" id="copyStatus"></div>
+    </div>
+  </div>
+
+  <!-- Toast (popup de confirmação) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <i class="ico fa-solid"></i>
+    <span class="msg">Código copiado!</span>
+  </div>
+</section>
+
+
+<!-- ===== JS SÓ DESTE TRECHO ===== -->
+<script>
+  /* Config */
+  const PIX_CHAVE = "luademelcasalMR@gmail.com"; // <- troque aqui
+  const MENSAGEM_COPIA_DEFAULT = "Código copiado!";
+
+  // Fallback universal (iOS/Safari/Android antigos)
+  function legacyCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+
+    const range = document.createRange();
+    range.selectNodeContents(ta);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    ta.setSelectionRange(0, ta.value.length);
+
+    let ok=false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok=false; }
+
+    sel.removeAllRanges();
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  async function copyTextUniversal(text){
+    if(!text) return false;
+    if(navigator.clipboard && window.isSecureContext){
+      try{ await navigator.clipboard.writeText(text); return true; }
+      catch(e){ /* cai para fallback */ }
+    }
+    return legacyCopy(text);
+  }
+
+  let toastTimer=null;
+  function showToast(message, type="ok"){
+    const toast = document.getElementById('toast');
+    const msg = toast.querySelector('.msg');
+    const ico = toast.querySelector('.ico');
+    msg.textContent = message || MENSAGEM_COPIA_DEFAULT;
+    toast.className = 'toast ' + (type === 'ok' ? 'ok' : 'err');
+    ico.className = 'ico fa-solid ' + (type === 'ok' ? 'fa-check' : 'fa-triangle-exclamation');
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toast.classList.remove('show'), 2200);
+  }
+
+  function setCopyStatus(text){
+    const el = document.getElementById('copyStatus');
+    if(el) el.textContent = text || '';
+  }
+
+  (function attachCopyHandlers(){
+    const grid = document.getElementById('sosGrid');
+    const items = grid.querySelectorAll('.sos-item');
+
+    items.forEach(btn=>{
+      if(btn.classList.contains('sos-note')) return; // card informativo, não clica
+      if(!btn.dataset.copy){ btn.dataset.copy = PIX_CHAVE; } // padrão: PIX
+
+      btn.addEventListener('click', async ()=>{
+        const content = btn.dataset.copy || PIX_CHAVE;
+        const ok = await copyTextUniversal(content);
+        if(ok){ showToast(MENSAGEM_COPIA_DEFAULT,'ok'); setCopyStatus('Copiado!'); }
+        else   { showToast('Não foi possível copiar.','err'); setCopyStatus('Falha ao copiar.'); }
+      }, { passive:true });
+    });
+
+    const copyPix = document.getElementById('copyPix');
+    if(copyPix){
+      copyPix.addEventListener('click', async ()=>{
+        const ok = await copyTextUniversal(PIX_CHAVE);
+        if(ok){ showToast('Chave PIX copiada!','ok'); setCopyStatus('Chave PIX copiada!'); }
+        else   { showToast('Falha ao copiar a chave PIX.','err'); setCopyStatus('Não foi possível copiar.'); }
+      }, { passive:true });
+    }
+  })();
+</script>
+
+
+</script>
+
+
+      <!-- 6) Deixar recado -->
+      <section class="page" aria-label="Deixar recado">
+        <div class="card center">
+          <h2>Deixe seu recado</h2>
+          <p class="lead">Abra o nosso livro de recados e escreva uma mensagem para os noivos.</p>
+          <div class="actions">
+            <a id="btnSupabase" class="btn" href="#" target="_blank" rel="noopener">
+              <i class="fa-solid fa-book"></i> Abrir livro de recados
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="navdots" id="dots"></div>
+</div>
+
+<script>
+/* --------- CONFIG --------- */
+const DRIVE_URL = "https://drive.google.com/drive/folders/1JtjnutHUr9MFYZGamiIteKZO6adllAIX";
+const SUPABASE_BOOK_URL = "https://SEU-LIVRO-DE-RECADOS.supabase.co/guestbook"; // troque aqui
+
+const EMAIL_PRESENTE = "luademelcasalMR@gmail.com";
+
+/* aplicar link drive */
+document.getElementById("btnDriveFoto").href = DRIVE_URL;
+document.getElementById("btnSupabase").href = SUPABASE_BOOK_URL;
+
+/* Carrossel / Swipe */
+const pagesEl = document.getElementById('pages');
+const dotsEl = document.getElementById('dots');
+const progressEl = document.getElementById('progress');
+const total = pagesEl.children.length;
+let index = 0;
+
+// criar dots
+for (let i=0;i<total;i++){
+  const d = document.createElement('span');
+  d.className = 'dot' + (i===index?' active':'' );
+  d.addEventListener('click', ()=>goTo(i));
+  dotsEl.appendChild(d);
+}
+function updateUi(){
+  pagesEl.style.transform = `translateX(${-index*100}%)`;
+  [...dotsEl.children].forEach((el,i)=>el.classList.toggle('active', i===index));
+  progressEl.textContent = (index+2)+"/"+(total+1); // +2 pois começa na pág.2
+}
+function goTo(i){ index = Math.max(0, Math.min(total-1, i)); updateUi(); }
+function next(){ if(index<total-1){ index++; updateUi(); } }
+function prev(){ if(index>0){ index--; updateUi(); } }
+
+// atalhos
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click', e=>goTo(+e.currentTarget.dataset.go)));
+
+// swipe
+let sx=0, sy=0, ex=0, ey=0, dragging=false;
+const viewport = document.getElementById('viewport');
+viewport.addEventListener('touchstart', e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;ex=sx;ey=sy;dragging=true;},{passive:true});
+viewport.addEventListener('touchmove', e=>{if(!dragging)return;const t=e.changedTouches[0];ex=t.clientX;ey=t.clientY;},{passive:true});
+viewport.addEventListener('touchend', ()=>{if(!dragging)return;dragging=false;const dx=ex-sx,dy=ey-sy;if(Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*0.6){if(dx<0)next();else prev();}});
+
+// teclado
+document.addEventListener('keydown', e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();});
+
+// toque foto → Kit SOS (página seguinte)
+document.getElementById('tapToSOS').addEventListener('click', ()=> goTo(4));
+
+// Kit SOS copiar PIX
+document.getElementById('copyPix').addEventListener('click', async ()=>{
+  const out=document.getElementById('copyStatus');
+  try{
+    await navigator.clipboard.writeText(PIX_CHAVE);
+    out.textContent=`Chave PIX copiada: ${PIX_CHAVE}`;
+    out.style.color="#1aa56a";
+  }catch(err){
+    out.textContent="Não foi possível copiar automaticamente. Copie: "+PIX_CHAVE;
+    out.style.color="#d84a4a";
+  }
+});
+
+// voltar foto casal
+document.getElementById('goBackFoto').addEventListener('click', ()=> goTo(3));
+
+// inicia UI
+updateUi();
+</script>
+
+<script>
+/* ========= CONFIG ========= */
+const CHAVE_PAGAMENTO = "pix@seuevento.com"; // troque pela sua chave
+
+/* ========= COPY (robusta p/ iPhone/Safari) ========= */
+function copyWithTextarea(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly','');
+  ta.style.position='fixed';
+  ta.style.top='-9999px';
+  ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyWithContentEditable(text){
+  const span = document.createElement('span');
+  span.textContent = text;
+  const div = document.createElement('div');
+  div.setAttribute('contenteditable', 'true');
+  div.style.position = 'fixed';
+  div.style.top = '-9999px';
+  div.style.opacity = '0';
+  div.appendChild(span);
+  document.body.appendChild(div);
+
+  const range = document.createRange();
+  range.selectNodeContents(div);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+
+  sel.removeAllRanges();
+  document.body.removeChild(div);
+  return ok;
+}
+
+async function copyTextUniversal(text){
+  if(!text) return { ok:false, mode:'none' };
+
+  // 1) Clipboard API (HTTPS + gesto do usuário)
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return { ok:true, mode:'clipboard' };
+    } catch (e) { /* continua */ }
+  }
+
+  // 2) execCommand com textarea (bom no iOS 13+)
+  if (copyWithTextarea(text)) return { ok:true, mode:'textarea' };
+
+  // 3) execCommand com contenteditable (alguns webviews iOS)
+  if (copyWithContentEditable(text)) return { ok:true, mode:'contenteditable' };
+
+  // 4) Falhou: vamos abrir modal com o texto pré-selecionado p/ cópia manual
+  return { ok:false, mode:'manual' };
+}
+
+/* ========= POPUP (branco + roxo) ========= */
+function showCopyModal(copiedText, didCopy){
+  const existing = document.getElementById('copy-modal-overlay');
+  if (existing) existing.remove();
+
+  // Overlay
+  const overlay = document.createElement('div');
+  overlay.id = 'copy-modal-overlay';
+  Object.assign(overlay.style, {
+    position: 'fixed',
+    inset: '0',
+    background: 'rgba(0,0,0,.55)',
+    display: 'grid',
+    placeItems: 'center',
+    zIndex: '99999',
+    animation: 'fadeIn .12s ease'
+  });
+
+  // Modal
+  const modal = document.createElement('div');
+  Object.assign(modal.style, {
+    width: 'min(520px, 92vw)',
+    background: '#fff',
+    color: '#333',
+    border: '2px solid #7c5cff',
+    borderRadius: '18px',
+    boxShadow: '0 10px 30px rgba(0,0,0,.25)',
+    padding: '20px 18px 16px',
+    fontFamily: 'Inter, Arial, sans-serif',
+    transform: 'translateY(6px)',
+    animation: 'popIn .18s ease forwards'
+  });
+
+  // Header
+  const header = document.createElement('div');
+  header.textContent = didCopy ? 'Copiado!' : 'Quase lá…';
+  Object.assign(header.style, {
+    fontSize: '22px',
+    fontWeight: '800',
+    color: '#6a0dad',
+    marginBottom: '6px'
+  });
+
+  // Subheader
+  const sub = document.createElement('div');
+  sub.textContent = didCopy
+    ? 'Agora é só colar no app do banco.'
+    : 'Toque em “Copiar novamente” ou selecione e copie manualmente.';
+  Object.assign(sub.style, {
+    color: '#555',
+    marginBottom: '14px',
+    fontSize: '15px'
+  });
+
+  // Caixa com código copiado
+  const box = document.createElement('div');
+  Object.assign(box.style, {
+    background: '#f8f6ff',
+    border: '1px solid #d6c8ff',
+    borderRadius: '12px',
+    padding: '12px',
+    marginBottom: '14px',
+    fontWeight: '600',
+    color: '#4b0082',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px'
+  });
+
+  // Input para facilitar seleção manual no iOS se necessário
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.value = copiedText || '';
+  input.readOnly = true;
+  Object.assign(input.style, {
+    flex: '1',
+    border: 'none',
+    background: 'transparent',
+    color: '#4b0082',
+    fontSize: '16px',
+    outline: 'none',
+    fontWeight: '600'
+  });
+
+  // Se não conseguiu copiar automaticamente, já seleciona para ajudar o usuário
+  if (!didCopy) {
+    setTimeout(() => { input.focus(); input.select(); }, 50);
+  }
+
+  box.appendChild(input);
+
+  // Footer
+  const footer = document.createElement('div');
+  Object.assign(footer.style, {
+    display: 'flex',
+    gap: '10px',
+    justifyContent: 'flex-end',
+    marginTop: '6px'
+  });
+
+  const btnClose = document.createElement('button');
+  btnClose.textContent = 'Fechar';
+  Object.assign(btnClose.style, {
+    border: '1px solid #7c5cff',
+    background: '#fff',
+    color: '#7c5cff',
+    borderRadius: '10px',
+    padding: '10px 14px',
+    cursor: 'pointer',
+    fontWeight: '700'
+  });
+  btnClose.addEventListener('click', ()=> overlay.remove());
+
+  const btnCopyAgain = document.createElement('button');
+  btnCopyAgain.textContent = 'Copiar novamente';
+  Object.assign(btnCopyAgain.style, {
+    border: 'none',
+    background: '#7c5cff',
+    color: '#fff',
+    borderRadius: '10px',
+    padding: '10px 14px',
+    cursor: 'pointer',
+    fontWeight: '800'
+  });
+  btnCopyAgain.addEventListener('click', async ()=>{
+    const res = await copyTextUniversal(copiedText);
+    btnCopyAgain.textContent = res.ok ? 'Copiado!' : 'Tocar e segurar';
+    if (!res.ok) { input.focus(); input.select(); }
+    setTimeout(()=> btnCopyAgain.textContent = 'Copiar novamente', 1500);
+  });
+
+  footer.appendChild(btnClose);
+  footer.appendChild(btnCopyAgain);
+
+  modal.appendChild(header);
+  modal.appendChild(sub);
+  modal.appendChild(box);
+  modal.appendChild(footer);
+
+  overlay.appendChild(modal);
+  document.body.appendChild(overlay);
+
+  // Fechamentos
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.remove(); });
+  window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') overlay.remove(); });
+
+  // animações (injetadas 1x)
+  if(!document.getElementById('modal-anim-style')){
+    const style = document.createElement('style');
+    style.id = 'modal-anim-style';
+    style.textContent = `
+      @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+      @keyframes popIn { from { transform:translateY(8px) scale(.96) } to { transform:translateY(0) scale(1) } }
+    `;
+    document.head.appendChild(style);
+  }
+}
+
+/* ========= CLIQUES ========= */
+(function attachCopyHandlers(){
+  const grid = document.getElementById('sosGrid');
+  if(!grid) return;
+
+  const items = grid.querySelectorAll('.sos-item');
+  items.forEach(btn=>{
+    if(btn.classList.contains('sos-note')) return;
+    if(!btn.dataset.copy) btn.dataset.copy = CHAVE_PAGAMENTO; // padrão
+    btn.addEventListener('click', async ()=>{
+      const content = btn.dataset.copy || CHAVE_PAGAMENTO;
+      const res = await copyTextUniversal(content);
+      showCopyModal(content, res.ok);
+    }, { passive:true });
+  });
+
+  const copyPix = document.getElementById('copyPix');
+  if(copyPix){
+    copyPix.addEventListener('click', async ()=>{
+      const res = await copyTextUniversal(CHAVE_PAGAMENTO);
+      showCopyModal(CHAVE_PAGAMENTO, res.ok);
+    }, { passive:true });
+  }
+})();
+</script>
+
+
+</body>
+</html>
